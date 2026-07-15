@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Портфолио {{ТВОЕ ИМЯ}}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f7fb;
+            color: #1e2a3a;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+        .subhead {
+            font-size: 1.2rem;
+            color: #4a5b6e;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eef2f7;
+            padding-bottom: 1rem;
+        }
+        .section {
+            margin-bottom: 2.2rem;
+        }
+        .section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #0057b3;
+        }
+        .project {
+            background: #f8faff;
+            padding: 1rem 1.5rem;
+            border-radius: 14px;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid #0057b3;
+        }
+        .project h3 {
+            font-size: 1.2rem;
+        }
+        .project a {
+            color: #0057b3;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .project a:hover {
+            text-decoration: underline;
+        }
+        .contacts {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        .contacts a {
+            color: #1e2a3a;
+            text-decoration: none;
+            font-weight: 500;
+            border: 1px solid #dce3ed;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+        .contacts a:hover {
+            background: #0057b3;
+            color: white;
+            border-color: #0057b3;
+        }
+        .footer {
+            margin-top: 2.5rem;
+            font-size: 0.9rem;
+            color: #7a8a9e;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 1.5rem; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ЗАМЕНИ ВСЁ, ЧТО В {{}} -->
+        <h1>{{ТВОЕ ИМЯ И ФАМИЛИЯ}}</h1>
+        <div class="subhead">
+            {{КЕМ ТЫ РАБОТАЕШЬ · например, Frontend-разработчик}}
+        </div>
+
+        <div class="section">
+            <h2>👤 Обо мне</h2>
+            <p>{{Коротко о себе: опыт, специализация, чем увлекаешься в IT. 2–3 предложения.}}</p>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Проекты</h2>
+
+            <div class="project">
+                <h3>{{Название проекта 1}}</h3>
+                <p>{{Краткое описание — что сделано, стек технологий}}</p>
+                <a href="{{ССЫЛКА НА ПРОЕКТ}}" target="_blank">→ Посмотреть</a>
+            </div>
+
+            <div class="project">
+                <h3>{{Название проекта 2}}</h3>
+                <p>{{Описание}}</p>
+                <a href="{{ССЫЛКА}}" target="_blank">→ Посмотреть</a>
+            </div>
+
+            <div class="project">
+                <h3>{{Название проекта 3}}</h3>
+                <p>{{Описание}}</p>
+                <a href="{{ССЫЛКА}}" target="_blank">→ Посмотреть</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📌 Навыки</h2>
+            <p>{{Перечисли через · или запятую: JavaScript, React, Python, Git, Figma, и т.д.}}</p>
+        </div>
+
+        <div class="section">
+            <h2>📬 Контакты</h2>
+            <div class="contacts">
+                <a href="mailto:{{ТВОЯ_ПОЧТА}}">📧 Email</a>
+                <a href="{{ССЫЛКА НА TELEGRAM}}" target="_blank">💬 Telegram</a>
+                <a href="{{ССЫЛКА НА GITHUB}}" target="_blank">🐙 GitHub</a>
+                <a href="{{ССЫЛКА НА LINKEDIN}}" target="_blank">🔗 LinkedIn</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            © {{2026}} · {{ТВОЕ ИМЯ}}
+        </div>
+    </div>
+</body>
+</html>
