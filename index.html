@@ -2,154 +2,473 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Портфолио {{ТВОЕ ИМЯ}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Портфолио — {{ТВОЕ ИМЯ}}</title>
     <style>
+        /* ===== ОБЩИЕ СТИЛИ ===== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #f4f7fb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4fa;
             color: #1e2a3a;
-            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             padding: 2rem 1rem;
         }
+
         .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 24px;
-            padding: 2.5rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 20, 40, 0.12);
+            padding: 2.5rem 2.5rem 2rem;
+            transition: 0.3s;
         }
-        h1 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            margin-bottom: 0.3rem;
-        }
-        .subhead {
-            font-size: 1.2rem;
-            color: #4a5b6e;
-            margin-bottom: 2rem;
+
+        /* ===== ШАПКА ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
             border-bottom: 2px solid #eef2f7;
             padding-bottom: 1rem;
         }
-        .section {
-            margin-bottom: 2.2rem;
-        }
-        .section h2 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 0.8rem;
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
             color: #0057b3;
+            letter-spacing: -0.5px;
         }
-        .project {
-            background: #f8faff;
-            padding: 1rem 1.5rem;
-            border-radius: 14px;
-            margin-bottom: 0.8rem;
-            border-left: 4px solid #0057b3;
+
+        .logo span {
+            color: #1e2a3a;
+            font-weight: 400;
         }
-        .project h3 {
-            font-size: 1.2rem;
-        }
-        .project a {
-            color: #0057b3;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .project a:hover {
-            text-decoration: underline;
-        }
-        .contacts {
+
+        /* ===== ВКЛАДКИ (TABS) ===== */
+        .tabs {
             display: flex;
-            gap: 1.5rem;
+            gap: 0.5rem;
+            background: #f0f4fa;
+            padding: 0.3rem;
+            border-radius: 40px;
+        }
+
+        .tab-btn {
+            padding: 0.6rem 1.8rem;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #4a5b6e;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .tab-btn:hover {
+            color: #0057b3;
+            background: rgba(0, 87, 179, 0.06);
+        }
+
+        .tab-btn.active {
+            background: #0057b3;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 87, 179, 0.25);
+        }
+
+        /* ===== КОНТЕНТ ВКЛАДОК ===== */
+        .tab-content {
+            display: none;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== ГЛАВНАЯ ===== */
+        .profile {
+            display: flex;
+            gap: 2.5rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .profile-photo {
+            flex: 0 0 200px;
+            text-align: center;
+        }
+
+        .profile-photo img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #eef2f7;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            background: #f0f4fa;
+        }
+
+        .profile-photo .photo-placeholder {
+            width: 100%;
+            max-width: 200px;
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #dce3ed, #f0f4fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #7a8a9e;
+            border: 4px solid #eef2f7;
+            margin: 0 auto;
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .profile-info h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-info .title {
+            font-size: 1.3rem;
+            color: #0057b3;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+        }
+
+        .profile-info .bio {
+            font-size: 1.05rem;
+            color: #2a3a4e;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-info .bio strong {
+            color: #0057b3;
+        }
+
+        /* ===== КОНТАКТЫ (на главной) ===== */
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
             flex-wrap: wrap;
             margin-top: 0.5rem;
         }
-        .contacts a {
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            background: #f0f4fa;
             color: #1e2a3a;
             text-decoration: none;
             font-weight: 500;
-            border: 1px solid #dce3ed;
-            padding: 0.4rem 1.2rem;
-            border-radius: 30px;
+            font-size: 0.95rem;
             transition: 0.2s;
         }
-        .contacts a:hover {
+
+        .social-links a:hover {
             background: #0057b3;
-            color: white;
-            border-color: #0057b3;
+            color: #ffffff;
+            transform: translateY(-2px);
         }
+
+        .social-links a.github:hover { background: #24292e; color: white; }
+        .social-links a.telegram:hover { background: #0088cc; color: white; }
+        .social-links a.email:hover { background: #d44637; color: white; }
+        .social-links a.linkedin:hover { background: #0077b5; color: white; }
+
+        /* ===== ПРОЕКТЫ ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .project-card {
+            background: #f8faff;
+            border-radius: 20px;
+            padding: 1.5rem 1.5rem 1.8rem;
+            border: 1px solid #eef2f7;
+            transition: 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 87, 179, 0.08);
+            border-color: #c7d8eb;
+        }
+
+        .project-card .project-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .project-card .tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 0.6rem 0 0.9rem;
+        }
+
+        .project-card .tech span {
+            background: #e4ebf5;
+            padding: 0.15rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e2a3a;
+            letter-spacing: 0.3px;
+        }
+
+        .project-card p {
+            color: #3a4a5e;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .project-card .project-link {
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #0057b3;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .project-card .project-link:hover {
+            gap: 0.8rem;
+            color: #003d7a;
+        }
+
+        /* ===== ПОДВАЛ ===== */
         .footer {
             margin-top: 2.5rem;
+            padding-top: 1.2rem;
+            border-top: 2px solid #eef2f7;
+            text-align: center;
             font-size: 0.9rem;
             color: #7a8a9e;
-            text-align: center;
         }
-        @media (max-width: 600px) {
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 700px) {
             .container { padding: 1.5rem; }
-            h1 { font-size: 2rem; }
+            .header { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+            .tabs { align-self: flex-start; }
+            .tab-btn { padding: 0.5rem 1.2rem; font-size: 0.9rem; }
+            .profile { flex-direction: column; align-items: center; text-align: center; }
+            .profile-info h1 { font-size: 2.2rem; }
+            .social-links { justify-content: center; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 420px) {
+            .tab-btn { font-size: 0.8rem; padding: 0.4rem 0.9rem; }
+            .profile-info h1 { font-size: 1.8rem; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
 
-        <!-- ЗАМЕНИ ВСЁ, ЧТО В {{}} -->
-        <h1>{{ТВОЕ ИМЯ И ФАМИЛИЯ}}</h1>
-        <div class="subhead">
-            {{КЕМ ТЫ РАБОТАЕШЬ · например, Frontend-разработчик}}
-        </div>
+<div class="container">
 
-        <div class="section">
-            <h2>👤 Обо мне</h2>
-            <p>{{Коротко о себе: опыт, специализация, чем увлекаешься в IT. 2–3 предложения.}}</p>
-        </div>
-
-        <div class="section">
-            <h2>🚀 Проекты</h2>
-
-            <div class="project">
-                <h3>{{Название проекта 1}}</h3>
-                <p>{{Краткое описание — что сделано, стек технологий}}</p>
-                <a href="{{ССЫЛКА НА ПРОЕКТ}}" target="_blank">→ Посмотреть</a>
-            </div>
-
-            <div class="project">
-                <h3>{{Название проекта 2}}</h3>
-                <p>{{Описание}}</p>
-                <a href="{{ССЫЛКА}}" target="_blank">→ Посмотреть</a>
-            </div>
-
-            <div class="project">
-                <h3>{{Название проекта 3}}</h3>
-                <p>{{Описание}}</p>
-                <a href="{{ССЫЛКА}}" target="_blank">→ Посмотреть</a>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2>📌 Навыки</h2>
-            <p>{{Перечисли через · или запятую: JavaScript, React, Python, Git, Figma, и т.д.}}</p>
-        </div>
-
-        <div class="section">
-            <h2>📬 Контакты</h2>
-            <div class="contacts">
-                <a href="mailto:{{ТВОЯ_ПОЧТА}}">📧 Email</a>
-                <a href="{{ССЫЛКА НА TELEGRAM}}" target="_blank">💬 Telegram</a>
-                <a href="{{ССЫЛКА НА GITHUB}}" target="_blank">🐙 GitHub</a>
-                <a href="{{ССЫЛКА НА LINKEDIN}}" target="_blank">🔗 LinkedIn</a>
-            </div>
-        </div>
-
-        <div class="footer">
-            © {{2026}} · {{ТВОЕ ИМЯ}}
+    <!-- ===== ШАПКА С ВКЛАДКАМИ ===== -->
+    <div class="header">
+        <div class="logo">{{ТВОЕ ИМЯ}} <span>· portfolio</span></div>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="main">Главная</button>
+            <button class="tab-btn" data-tab="projects">Проекты</button>
         </div>
     </div>
+
+    <!-- ============================================ -->
+    <!-- ===== ВКЛАДКА: ГЛАВНАЯ ===== -->
+    <!-- ============================================ -->
+    <div id="main" class="tab-content active">
+        <div class="profile">
+
+            <!-- ФОТОГРАФИЯ -->
+            <div class="profile-photo">
+                <!-- 
+                    РАСКОММЕНТИРУЙ ЭТУ СТРОКУ И ЗАМЕНИ НА СВОЁ ФОТО:
+                    <img src="photo.jpg" alt="Фото {{ТВОЕ ИМЯ}}" />
+                -->
+                <div class="photo-placeholder">📸</div>
+                <!-- 
+                    Если хочешь фото — удали строку выше с placeholder 
+                    и раскомментируй <img> с путём к файлу.
+                -->
+            </div>
+
+            <div class="profile-info">
+                <h1>{{ТВОЕ ИМЯ И ФАМИЛИЯ}}</h1>
+                <div class="title">{{КЕМ ТЫ РАБОТАЕШЬ}}</div>
+
+                <div class="bio">
+                    <strong>Привет! 👋</strong><br />
+                    {{Здесь напиши о себе: 
+                    — кто ты (разработчик / дизайнер / тестировщик / аналитик и т.д.) 
+                    — какой у тебя опыт 
+                    — чем занимаешься сейчас 
+                    — какие технологии любишь 
+                    — что ищешь / над чем работаешь }}
+                    <br /><br />
+                    {{Можно добавить 2–3 абзаца. Это твоё лицо — расскажи о себе честно и живо.}}
+                </div>
+
+                <!-- КОНТАКТЫ -->
+                <div class="social-links">
+                    <a href="mailto:{{ТВОЯ_ПОЧТА}}" class="email">📧 Email</a>
+                    <a href="{{ССЫЛКА НА TELEGRAM}}" class="telegram" target="_blank">💬 Telegram</a>
+                    <a href="{{ССЫЛКА НА GITHUB}}" class="github" target="_blank">🐙 GitHub</a>
+                    <a href="{{ССЫЛКА НА LINKEDIN}}" class="linkedin" target="_blank">🔗 LinkedIn</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ===== ВКЛАДКА: ПРОЕКТЫ ===== -->
+    <!-- ============================================ -->
+    <div id="projects" class="tab-content">
+        <h2 style="font-size:1.8rem; margin-bottom: 1.2rem; color:#1e2a3a;">
+            🚀 Мои проекты
+        </h2>
+
+        <div class="projects-grid">
+
+            <!-- ПРОЕКТ 1 -->
+            <div class="project-card">
+                <div class="project-icon">💻</div>
+                <h3>{{Название проекта 1}}</h3>
+                <div class="tech">
+                    <span>{{Технология 1}}</span>
+                    <span>{{Технология 2}}</span>
+                    <span>{{Технология 3}}</span>
+                </div>
+                <p>{{Краткое описание: что делает проект, какая задача была решена, что ты вынес из работы.}}</p>
+                <a href="{{ССЫЛКА НА ПРОЕКТ (GitHub / demo)}}" class="project-link" target="_blank">
+                    Посмотреть проект →
+                </a>
+            </div>
+
+            <!-- ПРОЕКТ 2 -->
+            <div class="project-card">
+                <div class="project-icon">📱</div>
+                <h3>{{Название проекта 2}}</h3>
+                <div class="tech">
+                    <span>{{Технология 1}}</span>
+                    <span>{{Технология 2}}</span>
+                </div>
+                <p>{{Описание проекта. Что сделано, какие сложности были, чем гордишься.}}</p>
+                <a href="{{ССЫЛКА}}" class="project-link" target="_blank">
+                    Посмотреть проект →
+                </a>
+            </div>
+
+            <!-- ПРОЕКТ 3 -->
+            <div class="project-card">
+                <div class="project-icon">🧠</div>
+                <h3>{{Название проекта 3}}</h3>
+                <div class="tech">
+                    <span>{{Технология 1}}</span>
+                    <span>{{Технология 2}}</span>
+                    <span>{{Технология 3}}</span>
+                </div>
+                <p>{{Описание. Можно добавить ссылку на репозиторий или live demo.}}</p>
+                <a href="{{ССЫЛКА}}" class="project-link" target="_blank">
+                    Посмотреть проект →
+                </a>
+            </div>
+
+            <!-- 
+                КОПИРУЙ ЭТОТ БЛОК (от <div class="project-card"> до </div>) 
+                ЧТОБЫ ДОБАВИТЬ НОВЫЙ ПРОЕКТ
+            -->
+
+        </div>
+
+        <!-- если проектов пока мало -->
+        <p style="margin-top:1.5rem; color:#7a8a9e; font-size:0.95rem;">
+            * Здесь будут все мои выполненные проекты. Список пополняется ✨
+        </p>
+    </div>
+
+    <!-- ===== ПОДВАЛ ===== -->
+    <div class="footer">
+        © {{2026}} · {{ТВОЕ ИМЯ}} · Сделано на GitHub Pages
+    </div>
+
+</div>
+
+<!-- ===== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК (JavaScript) ===== -->
+<script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const contents = {
+        main: document.getElementById('main'),
+        projects: document.getElementById('projects'),
+    };
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            // Убираем active у всех кнопок
+            buttons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Скрываем весь контент
+            Object.values(contents).forEach((el) => el.classList.remove('active'));
+
+            // Показываем нужный
+            const tabId = btn.dataset.tab;
+            if (contents[tabId]) {
+                contents[tabId].classList.add('active');
+            }
+        });
+    });
+</script>
+
 </body>
 </html>
